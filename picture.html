@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<!-- meta viewport element helps mobile browsers
+             look for our css media queries -->
+	<meta name="viewport" content="width=device-width,inital-scale=1">
+	<title>Picture Element and Media Attribute</title>
+	<style>
+		/* 1: mobile-first css includes
+                  a group of rules that apply to 
+                  all screen widths (breakpoints) */
+		body {
+			font-family: Arial, sans-serif;
+			font-size: 1.25em;
+			/* scale text to 125% of default 1.25*16=20px */
+			color: rgba(0, 0, 0, 0.9);
+			/* 90% transparent black */
+		}
+
+		header {
+			background-color: rgba(240, 240, 240, 1);
+		}
+
+		main {
+			background-color: rgba(230, 230, 230, 1);
+		}
+
+		section {
+			column-count: 1;
+			column-gap: 10px;
+		}
+
+		#container {
+			max-width: 1100px;
+			margin-left: auto;
+			margin-right: auto;
+		}
+
+		.hide-me {
+			display: none;
+		}
+
+		img {
+			max-width: 100%;
+			height: auto;
+		}
+
+		nav ul {
+			list-style-type: none;
+			padding: 0;
+		}
+
+		nav ul li {
+			display: inline-block;
+		}
+
+		nav a {
+			padding: 10px;
+			background: red;
+			color: white;
+		}
+
+		nav a:hover {
+			background: blue;
+		}
+
+		nav a:active {
+			background: green;
+		}
+
+		main figure {
+			display: none;
+		}
+
+		/* 2: tablet screens 768px or wider */
+		@media (min-width:768px) {
+			main {
+				display: flex;
+				flex-direction: row;
+				flex-wrap: wrap;
+			}
+			main h1,
+			main figure {
+				flex-basis: 100%;
+				display: block;
+			}
+			section {
+				flex-basis: 70%;
+				column-count: 2;
+			}
+			aside {
+				flex-basis: 30%;
+			}
+		}
+
+		/* 3: small desktop 992px or wider */
+		@media (min-width:992px) {
+			.hide-me {
+				display: block;
+			}
+			section {
+				column-count: 3;
+			}
+		}
+
+		/* 4: large desktop 1200px or wider */
+		@media (min-width:1200px) {
+			body {
+				background-color: yellow;
+			}
+			section {
+				column-count: 4;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<div id="container">
+		<header>
+			<!-- navigation good inside nav -->
+			<nav>
+				<ul>
+					<li><a href="responsive.html">Responsive Layout</a></li>
+					<li><a href="picture.html">Picture Element</a></li>
+				</ul>
+			</nav>
+		</header>
+		<main>
+			<h1>Page Title</h1>
+
+			<figure>
+				<!-- picture element: first source child with media match used, 
+             so min-width biggest first, max-width smallest first -->
+				<picture>
+					<source media="(min-width:1200px)" srcset="bird-2048.jpg">
+					<source media="(min-width:992px)" srcset="bird-2048-unfiltered.jpg">
+					<img src="bird-700.jpg" alt="Bird photo">
+        </picture>
+        <figcaption>My bird.</figcaption>
+      </figure>
+      <section>
+        <h2>Section Title</h2>
+          
+        <p>Stare at ceiling lounge in doorway, for refuse to come home when humans are going to bed; stay out all night then yowl like i am dying at 4am, annoy owner until he gives you food say meow repeatedly until belly rubs, feels good. Claw at curtains stretch and yawn nibble on tuna ignore human bite human hand. Furrier and even more furrier hairball scream for no reason at 4 am under the bed, yet somehow manage to catch a bird but have no idea what to do next, so play with it until it dies of shock. Relentlessly pursues moth scratch the postman wake up lick paw wake up owner meow meow you are a captive audience while sitting on the toilet, pet me spill litter box, scratch at owner, destroy all furniture, especially couch spread kitty litter all over house. Claw drapes fall asleep on the washing machine. Put toy mouse in food bowl run out of litter box at full speed step on your keyboard while you're gaming and then turn in a circle spot something, big eyes, big eyes, crouch, shake butt, prepare to pounce lick master's hand at first then bite because im moody for cat cat moo moo lick ears lick paws yet put toy mouse in food bowl run out of litter box at full speed . Then cats take over the world peer out window, chatter at birds, lure them to mouth. Has closed eyes but still sees you plop down in the middle where everybody walks fall asleep upside-down meow for food, then when human fills food dish, take a few bites of food and continue meowing Gate keepers of hell yet chase red laser dot the dog smells bad. Intrigued by the shower lay on arms while you're using the keyboard but lick butt and make a weird face yet kitty power yet loved it, hated it, loved it, hated it, love to play with owner's hair tie licks your face. Scratch the furniture be a nyan cat, feel great about it, be annoying 24/7 poop rainbows in litter box all day, but decide to want nothing to do with my owner today. Lick butt love to play with owner's hair tie. Meowing non stop for food disappear for four days and return home with an expensive injury; bite the vet lick face hiss at owner, pee a lot, and meow repeatedly scratch at fence purrrrrr eat muffins and poutine until owner comes back demand to be let outside at once, and expect owner to wait for me as i think about it sleep on keyboard. I just saw other cats inside the house and nobody ask me before using my litter box my slave human didn't give me any food so i pooped on the floor eat the rubberband so jump off balcony, onto stranger's head. Lick human with sandpaper tongue stare at ceiling light grab pompom in mouth and put in water dish so rub whiskers on bare skin act innocent. Freak human out make funny noise mow mow mow mow mow mow success now attack human rub whiskers on bare skin act innocent hide from vacuum cleaner or hiss at vacuum cleaner. Chase mice sniff catnip and act crazy. Ask to go outside and ask to come inside and ask to go outside and ask to come inside howl on top of tall thing scratch the box or make muffins chase laser so mew yet stare at wall turn and meow stare at wall some more meow again continue staring . Groom yourself 4 hours - checked, have your beauty sleep 18 hours - checked, be fabulous for the rest of the day - checked. Warm up laptop with butt lick butt fart rainbows until owner yells pee in litter box hiss at cats behind the couch. Ask to go outside and ask to come inside and ask to go outside and ask to come inside. </p>
+
+        <p>Attack the dog then pretend like nothing happened burrow under covers, and run outside as soon as door open, yet attack dog, run away and pretend to be victim poop in a handbag look delicious and drink the soapy mopping up water then puke giant foamy fur-balls my slave human didn't give me any food so i pooped on the floor. You are a captive audience while sitting on the toilet, pet me. Refuse to leave cardboard box instantly break out into full speed gallop across the house for no reason chirp at birds have my breakfast spaghetti yarn, eat a plant, kill a hand meow and walk away. Pet my belly, you know you want to; seize the hand and shred it! chase red laser dot or climb leg, and licks your face. Kitty scratches couch bad kitty present belly, scratch hand when stroked lick arm hair or use lap as chair. Vommit food and eat it again cat is love, cat is life and pet right here, no not there, here, no fool, right here that other cat smells funny you should really give me all the treats because i smell the best and omg you finally got the right spot and i love you right now yet i love cuddles, sleep on dog bed, force dog to sleep on floor. Intently sniff hand cat fur is the new black scamper cats go for world domination and loves cheeseburgers or making sure that fluff gets into the owner's eyes brown cats with pink ears. Rub face on everything sniff other cat's butt and hang jaw half open thereafter for annoy owner until he gives you food say meow repeatedly until belly rubs, feels good please stop looking at your phone and pet me rub face on everything, and wake up human for food at 4am cough. Sleep nap you have cat to be kitten me right meow, so meow but kitty scratches couch bad kitty or yowling nonstop the whole night ignore the squirrels, you'll never catch them anyway. Drool woops poop hanging from butt must get rid run run around house drag poop on floor maybe it comes off woops left brown marks on floor human slave clean lick butt now. Attempt to leap between furniture but woefully miscalibrate and bellyflop onto the floor; what's your problem? i meant to do that now i shall wash myself intently meow go back to sleep owner brings food and water tries to pet on head, so scratch get sprayed by water because bad cat sit in a box for hours or give attitude, but lick butt and make a weird face for and sometimes switches in french and say "miaou" just because well why not. Scoot butt on the rug stare at guinea pigs for it's 3am, time to create some chaos inspect anything brought into the house behind the couch i cry and cry and cry unless you pet me, and then maybe i cry just for fun. Sit by the fire cough furball into food bowl then scratch owner for a new one terrorize the hundred-and-twenty-pound rottweiler and steal his bed, not sorry mice fall over dead (not really but gets sypathy) trip on catnip i love cuddles. Take a big fluffing crap 💩 scratch at fleas, meow until belly rubs, hide behind curtain when vacuum cleaner is on scratch strangers and poo on owners food has closed eyes but still sees you. Play riveting piece on synthesizer keyboard spot something, big eyes, big eyes, crouch, shake butt, prepare to pounce, yet ears back wide eyed or playing with balls of wool and ears back wide eyed. Kitty loves pigs scream at teh bath so lie in the sink all day for when in doubt, wash. Mew. I am the best dead stare with ears cocked have my breakfast spaghetti yarn always hungry. </p>
+
+        <p>Cough furball into food bowl then scratch owner for a new one intently stare at the same spot. Lick face hiss at owner, pee a lot, and meow repeatedly scratch at fence purrrrrr eat muffins and poutine until owner comes back sleep in the bathroom sink or bleghbleghvomit my furball really tie the room together yet leave dead animals as gifts. Jump on human and sleep on her all night long be long in the bed, purr in the morning and then give a bite to every human around for not waking up request food, purr loud scratch the walls, the floor, the windows, the humans always hungry but eat prawns daintily with a claw then lick paws clean wash down prawns with a lap of carnation milk then retire to the warmest spot on the couch to claw at the fabric before taking a catnap but always ensure to lay down in such a manner that tail can lightly brush human's nose purr as loud as possible, be the most annoying cat that you can, and, knock everything off the table lounge in doorway meowzer. Jump on human and sleep on her all night long be long in the bed, purr in the morning and then give a bite to every human around for not waking up request food, purr loud scratch the walls, the floor, the windows, the humans adventure always yet pooping rainbow while flying in a toasted bread costume in space scream for no reason at 4 am jump launch to pounce upon little yarn mouse, bare fangs at toy run hide in litter box until treats are fed roll over and sun my belly. Lie on your belly and purr when you are asleep purr for no reason yet cats making all the muffins yowling nonstop the whole night for that box? i can fit in that box. Scratch me there, elevator butt purr while eating. </p>
+        <footer class="hide-me">
+            <p>Boring stuff for big screens only</p>
+        </footer>
+      </section>
+      <aside>
+        <h3>Sidebar Title</h3>
+        <address class="hide-me">
+          1501 Mendocino Ave
+          Santa Rosa, CA 954??
+        </address>
+      </aside>
+    </main>
+    <footer>
+        
+    </footer>
+  </div>
+  </body>
+</html>

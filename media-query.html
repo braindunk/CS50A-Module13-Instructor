@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <!-- the next meta tag is needed for css media queries to work -->
+        <meta name="viewport" content="width=device-width,inital-scale=1">
+        <title>Responsive Layout Example</title>
+        <style>
+            /* start with all of the css that applies for ALL screen sizes and the smallest size */
+            /* smartphone layout plus any css rules that ALWAYS apply at sizes */
+            body {
+                background-color:pink;
+                font-family:Courier;
+            }
+          
+            /* a css media query min-width of 768px means any screen 768 or wider!!! */
+            /* typically the tablet layout */
+            @media screen and (min-width:768px) {
+                /* all css rules inside the curlies for @media are just for that screen size range */
+                body {
+                    background-color:red;
+                }
+            }
+            
+            /* min width of 1024px or greater is typically desktop or laptop large screens*/
+            @media screen and (min-width:1024px) {
+                body {
+                    background-color:green;
+                }
+            }
+
+            @media print {
+              body {
+                background-color:white;
+                color:black;
+              }
+            }
+            
+        </style>
+    </head>
+    <body>
+      <h1>Media Query</h1>
+    </body>
+</html>

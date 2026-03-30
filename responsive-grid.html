@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- the next meta tag is needed for css media queries to work -->
+  <meta name="viewport" content="width=device-width,inital-scale=1">
+  <title>CSS Grid Layout Example</title>
+  <style>
+  .grid-container {
+    display: grid;
+    /* define width of each column in grid */
+    grid-template-columns: 70% 30%;
+    /* define height of each column in 2-col 4-row grid */
+    grid-template-rows: 20% auto 20% 20%;
+    /* define name of each area in grid */
+    grid-template-areas:
+      'header header'
+      'main right'
+      'menu menu'
+      'footer footer';
+    /* set gap between grid areas, either single value or 2 vals col/row gap */
+    grid-gap: 5px;
+    background-color: #2196F3;
+    padding: 10px;
+  }
+
+  /* assign grid areas */
+  .item1 { grid-area: header; }
+  .item2 { grid-area: menu; }
+  .item3 { grid-area: main; }
+  .item4 { grid-area: right; }
+  .item5 { grid-area: footer; }
+
+  .grid-container > div {
+    background-color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    padding: 20px 0;
+    font-size: 30px;
+  }
+
+  /* media query to group rules to apply once screen is 1024px or wider */
+  @media screen and (min-width:1024px) {
+
+    .item3 { grid-area: right; }
+
+    .item4 { grid-area: main; }
+    
+    .grid-container {
+      /* define width of each column in 5-col 3-row grid */
+      grid-template-columns: 30% 10% 20% 20% 20%;
+      /* define height of each column in grid */
+      grid-template-rows: auto auto auto;
+      /* define name of each area in grid */
+      grid-template-areas:
+        'header header header header header'
+        'menu main main right right'
+        'menu footer footer footer footer';
+      /* set gap between grid areas, either single value or 2 vals col/row gap */
+      grid-gap: 10px;
+    }
+  }
+  </style>
+</head>
+<body>
+
+  <h1>Grid Layout</h1>
+
+  <p>This grid layout contains five columns when on 1024+ wide screen:</p>
+
+  <div class="grid-container">
+    <div class="item1">Header</div>
+    <div class="item2">Menu</div>
+    <div class="item3">Main</div>  
+    <div class="item4">Right</div>
+    <div class="item5">Footer</div>
+  </div>
+
+</body>
+</html>

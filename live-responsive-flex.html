@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <!-- meta viewport MUST be in html for every page using responsive css -->
+  <meta name="viewport" content="width=device-width">
+
+  <title>Live Flexbox Responsive 3-column layout</title>
+
+  <style>
+    /* 1. place our css rules that should always apply at any screen size, 
+    even smallest first (less than 768px in this case) */
+    img, picture, video, iframe {
+      max-width: 100%;
+      height: auto;
+    }
+
+    body {
+      font-family: Courier;
+      color: green;
+      margin: 0;
+    }
+
+    h1, main, .leftsidebar, .rightsidebar, header, nav, footer {
+      padding: 5px 10px;
+      box-sizing: border-box;
+    }
+
+    main {
+      background-color: orange;
+    }
+
+    .leftsidebar {
+      background-color: pink;
+    }
+
+    .rightsidebar {
+      background-color: yellow;
+    }
+
+    footer, header {
+      background-color: black;
+      color: white;
+    }
+
+    .mysterybox {
+      display: none;
+    }
+    
+    /* 2. use the pattern of min-width with smallest width media query first: 
+    768px or wider */
+    @media screen and (min-width:768px) {
+      /* between curlies for a media query that entire css rules applied at that media query live */
+      .flexcontainer {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      header, nav, footer, .rightsidebar {
+        flex-basis: 100%;
+        max-width: 100%;
+      }
+
+      .leftsidebar {
+        flex-basis: 35%;
+        max-width: 35%;
+      }
+
+      main {
+        flex-basis: 65%;
+        max-width: 65%;
+      }
+    }
+
+    /* 3. next wider screen media query */
+    @media screen and (min-width:992px) {
+      .rightsidebar, .leftsidebar {
+        flex-basis: 25%;
+        max-width: 25%;
+      }
+      main {
+        flex-basis: 50%;
+        max-width: 50%;
+      }
+    }
+
+    /* 4. next wider screen media query */
+    @media screen and (min-width:1200px) {
+      .leftsidebar, .rightsidebar {
+        flex-basis: 20%;
+        max-width: 20%;
+      }
+      main {
+        flex-basis: 40%;
+        max-width: 40%;
+      }
+      .mysterybox {
+        display: block;
+        flex-basis: 20%;
+        max-width: 20%;
+        background-color: purple;
+        color: white;
+      }
+    }
+
+    /* 5. media query for printed page */
+    @media print {
+      /* simple body rule can help 'reset' the style of text to be highly printable */
+      body {
+        background-color: white;
+        color: black;
+        font-size: 16px;
+      }
+      body * {
+        background-color: white;
+        color: black;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <h1>Live Flexbox Responsive 3-column layout</h1>
+
+  <div class="flexcontainer">
+    <header>
+      <h2>Header</h2>
+    </header>
+    <nav>
+      <a href="#">Link 1</a>
+      <a href="#">Link 2</a>
+    </nav>
+
+    <aside class="leftsidebar">
+      <h2>Left</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur imperdiet pretium mattis. Maecenas nec
+        sodales turpis.
+        Suspendisse augue risus, tincidunt eu ligula quis, condimentum malesuada nisi. Suspendisse ac euismod metus, ut
+        finibus
+        quam. Sed volutpat felis at magna malesuada rhoncus. In id tellus ullamcorper, varius neque id, ornare ligula.
+        Vestibulum
+        ut nulla egestas erat lacinia tincidunt ac suscipit dolor. Fusce dignissim eros ac felis tincidunt mollis.
+        Integer nec
+        auctor enim.</p>
+    </aside>
+
+    <main>
+      <h2>Main</h2>
+
+      <figure>
+        <!-- add a responsive picture element here 
+            REMEMBER: when using min-width in source children elements
+                      the biggest dimension comes first, because browser
+                      will load the very first source that has a valid condition
+        -->
+        <picture>
+          <source media="(min-width:1200px)" srcset="bird-2048-unfiltered.jpg">
+          <source media="(min-width:768px)" srcset="bird-2048.jpg">
+          <img src="bird-700.jpg" alt="Bird">
+        </picture>
+
+        <figcaption>
+          Caption visible for image above!
+        </figcaption>
+      </figure>
+
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur imperdiet pretium mattis. Maecenas nec
+        sodales turpis.
+        Suspendisse augue risus, tincidunt eu ligula quis, condimentum malesuada nisi. Suspendisse ac euismod metus, ut
+        finibus
+        quam. Sed volutpat felis at magna malesuada rhoncus. In id tellus ullamcorper, varius neque id, ornare ligula.
+        Vestibulum
+        ut nulla egestas erat lacinia tincidunt ac suscipit dolor. Fusce dignissim eros ac felis tincidunt mollis.
+        Integer nec
+        auctor enim.</p>
+    </main>
+
+    <aside class="rightsidebar">
+      <h2>Right</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur imperdiet pretium mattis. Maecenas nec
+        sodales turpis.
+        Suspendisse augue risus, tincidunt eu ligula quis, condimentum malesuada nisi. Suspendisse ac euismod metus, ut
+        finibus
+        quam. Sed volutpat felis at magna malesuada rhoncus. In id tellus ullamcorper, varius neque id, ornare ligula.
+        Vestibulum
+        ut nulla egestas erat lacinia tincidunt ac suscipit dolor. Fusce dignissim eros ac felis tincidunt mollis.
+        Integer nec
+        auctor enim.</p>
+
+    </aside>
+
+    <aside class="mysterybox">
+      <h2>Peekaboo!</h2>
+    </aside>
+
+    <footer>
+      <p>Small print about the details...</p>
+    </footer>
+  </div>
+
+</body>
+
+</html>
